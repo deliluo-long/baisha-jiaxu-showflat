@@ -1,0 +1,214 @@
+{
+  "project": "白沙珈序 102–103㎡ 样板间 · 三维视觉重建",
+  "color_management": "AgX / Medium High Contrast",
+  "engine": "Cycles",
+  "note": "Concept reconstruction from a floor-plan image and reference-video frames; not survey-grade data.",
+  "shots": [
+    {
+      "camera": "CAM_01_living",
+      "file_png": "01_hero_living.png",
+      "file_jpg": "01_hero_living.jpg",
+      "width": 1600,
+      "height": 900,
+      "samples": 64,
+      "camera_location": [
+        1.08,
+        3.45,
+        1.55
+      ],
+      "look_at": [
+        3.5,
+        2.64,
+        1.0
+      ],
+      "lens_mm": 19.0,
+      "exposure": 0.25,
+      "projection": "perspective"
+    },
+    {
+      "camera": "CAM_02_kitchen_dining",
+      "file_png": "02_kitchen_dining.png",
+      "file_jpg": "02_kitchen_dining.jpg",
+      "width": 1600,
+      "height": 900,
+      "samples": 56,
+      "camera_location": [
+        1.08,
+        4.55,
+        1.55
+      ],
+      "look_at": [
+        2.72,
+        7.6,
+        1.08
+      ],
+      "lens_mm": 20.0,
+      "exposure": 0.25,
+      "projection": "perspective"
+    },
+    {
+      "camera": "CAM_03_dining_detail",
+      "file_png": "03_dining_detail.png",
+      "file_jpg": "03_dining_detail.jpg",
+      "width": 1500,
+      "height": 900,
+      "samples": 48,
+      "camera_location": [
+        3.62,
+        4.62,
+        1.38
+      ],
+      "look_at": [
+        2.4,
+        6.77,
+        1.0
+      ],
+      "lens_mm": 33.0,
+      "exposure": 0.25,
+      "projection": "perspective"
+    },
+    {
+      "camera": "CAM_04_master_bedroom",
+      "file_png": "04_master_bedroom.png",
+      "file_jpg": "04_master_bedroom.jpg",
+      "width": 1600,
+      "height": 900,
+      "samples": 56,
+      "camera_location": [
+        10.33,
+        0.93,
+        1.58
+      ],
+      "look_at": [
+        9.38,
+        2.72,
+        0.97
+      ],
+      "lens_mm": 18.0,
+      "exposure": 0.25,
+      "projection": "perspective"
+    },
+    {
+      "camera": "CAM_05_secondary_bedroom",
+      "file_png": "05_secondary_bedroom.png",
+      "file_jpg": "05_secondary_bedroom.jpg",
+      "width": 1600,
+      "height": 900,
+      "samples": 48,
+      "camera_location": [
+        7.18,
+        5.96,
+        1.58
+      ],
+      "look_at": [
+        7.74,
+        7.42,
+        1.04
+      ],
+      "lens_mm": 18.0,
+      "exposure": 0.25,
+      "projection": "perspective"
+    },
+    {
+      "camera": "CAM_06_study_nook",
+      "file_png": "06_study_nook.png",
+      "file_jpg": "06_study_nook.jpg",
+      "width": 1600,
+      "height": 900,
+      "samples": 56,
+      "camera_location": [
+        4.8,
+        4.05,
+        1.55
+      ],
+      "look_at": [
+        7.1,
+        1.7,
+        1.08
+      ],
+      "lens_mm": 20.0,
+      "exposure": 0.25,
+      "projection": "perspective"
+    },
+    {
+      "camera": "CAM_07_bathroom",
+      "file_png": "07_bathroom.png",
+      "file_jpg": "07_bathroom.jpg",
+      "width": 1500,
+      "height": 900,
+      "samples": 48,
+      "camera_location": [
+        5.55,
+        5.92,
+        1.55
+      ],
+      "look_at": [
+        5.35,
+        8.45,
+        1.15
+      ],
+      "lens_mm": 19.0,
+      "exposure": 0.25,
+      "projection": "perspective"
+    },
+    {
+      "camera": "CAM_08_cutaway_plan",
+      "file_png": "08_cutaway_plan.png",
+      "file_jpg": "08_cutaway_plan.jpg",
+      "width": 1400,
+      "height": 1400,
+      "samples": 48,
+      "camera_location": [
+        5.56,
+        5.37,
+        18.0
+      ],
+      "look_at": [
+        5.56,
+        5.37,
+        0.0
+      ],
+      "lens_mm": 30.0,
+      "exposure": 0.32,
+      "projection": "orthographic",
+      "ortho_scale_m": 12.65,
+      "render_note": "Ceilings and Lighting collections hidden for the cutaway plan."
+    },
+    {
+      "camera": "CAM_09_CUTAWAY_ISO",
+      "file_png": "09_cutaway_iso.png",
+      "file_jpg": "09_cutaway_iso.jpg",
+      "width": 1600,
+      "height": 1200,
+      "samples": 64,
+      "camera_location": [
+        18.84,
+        -10.84,
+        19.61
+      ],
+      "look_at": [
+        5.55,
+        5.02,
+        0.75
+      ],
+      "lens_mm": null,
+      "exposure": 0.0,
+      "projection": "orthographic",
+      "ortho_scale_m": 18.0,
+      "camera_type": "studio preview camera, added by s09_cutaway_preview.py",
+      "render_note": "Orthographic studio preview of the cutaway derivative; 64 samples, no denoiser. Intermediate standing-height walls were cut to the 1.35 m section plane; studio floor, plinth and lights exist only for this preview."
+    }
+  ],
+  "contact_sheet": "00_contact_sheet.jpg",
+  "report": "index.html",
+  "cutaway_model": {
+    "glb": "baisha_jiaxu_cutaway.glb",
+    "blend": "baisha_jiaxu_cutaway.blend",
+    "preview_png": "renders/09_cutaway_iso.png",
+    "cut_height_m": 1.35,
+    "mesh_objects": 1255,
+    "materials": 66,
+    "textures": 4,
+    "note": "Roof-free derivative of the original interior model; roofs, light fittings, doors, curtains, chandelier, artwork and wall mirrors above the section are removed. Tall built-ins and furniture remain to preserve room identity."
+  }
+}

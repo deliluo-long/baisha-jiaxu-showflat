@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17130f">
+<title>白沙珈序 · 102–103㎡ 样板间｜三维重建汇报</title>
+<meta name="description" content="白沙珈序 102–103㎡ 样板间三维重建汇报。9 张渲染成片、两版 GLB、设计解读、材质色谱与模型数据。">
+<style>
+:root{
+  --paper:#f3ede4;
+  --paper-deep:#ebe2d5;
+  --ink:#241c16;
+  --muted:#776c60;
+  --gold:#b58c5d;
+  --gold-soft:#d8b98e;
+  --olive:#6f7a63;
+  --night:#16130f;
+  --line:rgba(36,28,22,.15);
+  --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:"Segoe UI","Microsoft YaHei",sans-serif;
+  --latin:"Optima","Avenir Next","Segoe UI",sans-serif;
+  --max:1240px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+img{max-width:100%;display:block}
+::selection{background:#d8b98e;color:#1a1511}
+.wrap{width:min(var(--max),calc(100% - 64px));margin:0 auto}
+.progress{position:fixed;inset:0 auto auto 0;height:2px;width:0;background:var(--gold-soft);z-index:150;pointer-events:none}
+
+/* Navigation */
+.nav{position:fixed;inset:0 0 auto 0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:24px clamp(24px,5.2vw,78px);color:#fffaf2;transition:background .35s ease,padding .35s ease,box-shadow .35s ease}
+.nav.is-scrolled{background:rgba(18,15,12,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding-top:15px;padding-bottom:15px;box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.brand{display:flex;align-items:baseline;gap:11px;font-family:var(--serif);font-size:22px;font-weight:600;letter-spacing:.13em;white-space:nowrap}
+.brand small{font-family:var(--latin);font-size:10px;font-weight:400;letter-spacing:.28em;opacity:.68}
+.nav-links{display:flex;align-items:center;gap:30px;font-family:var(--latin);font-size:11px;letter-spacing:.19em}
+.nav-links a{opacity:.8;transition:opacity .2s}
+.nav-links a:hover{opacity:1;color:var(--gold-soft)}
+.nav-cta{border:1px solid rgba(255,250,240,.35);padding:10px 16px;border-radius:999px}
+
+/* Hero */
+.hero{position:relative;height:clamp(760px,100vh,960px);min-height:720px;overflow:hidden;color:#fffaf2;display:flex;align-items:flex-end;background:#18130f}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 56%;transform:scale(1.012);filter:saturate(.96) contrast(1.02)}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(14,11,9,.94) 0%,rgba(14,11,9,.78) 32%,rgba(14,11,9,.3) 62%,rgba(14,11,9,.08) 100%),linear-gradient(0deg,rgba(13,10,8,.68) 0%,rgba(13,10,8,.05) 46%,rgba(13,10,8,.25) 100%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 76% 42%,rgba(255,231,199,.06),transparent 60%)}
+.hero-inner{position:relative;z-index:2;width:min(var(--max),calc(100% - 64px));margin:0 auto;padding:0 0 clamp(80px,12vh,126px)}
+.hero-kicker{display:flex;align-items:center;gap:18px;margin:0 0 27px;font-family:var(--latin);font-size:12px;letter-spacing:.3em;color:#e4c6a0}
+.hero-kicker::before{content:"";display:block;width:46px;height:1px;background:#d5ad7c}
+.hero-kicker span{opacity:.55}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(56px,6.85vw,99px);line-height:1.25;letter-spacing:-.035em;margin:0;max-width:1020px;text-shadow:0 6px 34px rgba(0,0,0,.24)}
+.hero h1 em{font-style:normal;color:#e4c397}
+.hero-lead{margin:28px 0 0;font-size:clamp(15px,1.4vw,19px);letter-spacing:.11em;color:rgba(255,247,235,.8)}
+.hero-rule{width:100%;height:1px;background:rgba(255,247,234,.26);margin:36px 0 22px}
+.hero-meta{display:flex;align-items:flex-start;gap:clamp(26px,4.6vw,70px)}
+.hero-meta .item{display:flex;flex-direction:column;line-height:1}
+.hero-meta strong{font-family:var(--latin);font-size:32px;font-weight:400;letter-spacing:-.02em;color:#fff7e9}
+.hero-meta span{margin-top:9px;font-family:var(--latin);font-size:10px;letter-spacing:.21em;color:rgba(255,247,234,.64)}
+.scroll-cue{position:absolute;z-index:3;right:clamp(28px,5.2vw,78px);bottom:38px;display:flex;align-items:center;gap:13px;font-family:var(--latin);font-size:10px;letter-spacing:.24em;color:rgba(255,247,234,.74)}
+.scroll-cue i{display:block;width:34px;height:50px;border:1px solid rgba(255,247,234,.42);border-radius:99px;position:relative}
+.scroll-cue i::after{content:"";position:absolute;left:50%;top:11px;width:3px;height:8px;border-radius:3px;background:var(--gold-soft);transform:translateX(-50%);animation:drop 1.9s ease-in-out infinite}
+@keyframes drop{0%,100%{transform:translate(-50%,0);opacity:.45}50%{transform:translate(-50%,15px);opacity:1}}
+.hero-credit{position:absolute;z-index:3;right:clamp(28px,5.2vw,78px);bottom:112px;font-family:var(--latin);font-size:10px;letter-spacing:.2em;color:rgba(255,247,234,.52);text-align:right;line-height:1.8}
+
+/* Shared type */
+.kicker{margin:0 0 16px;font-family:var(--latin);font-size:11px;letter-spacing:.29em;font-weight:600;color:var(--gold)}
+.kicker::before{content:"";display:inline-block;vertical-align:middle;width:25px;height:1px;background:currentColor;margin-right:13px}
+h2,h3,h4{font-family:var(--serif);font-weight:600;letter-spacing:-.025em;margin:0}
+h2{font-size:clamp(42px,5.05vw,72px);line-height:1.42}
+h3{font-size:clamp(33px,3.7vw,52px);line-height:1.45}
+.lead{font-size:clamp(18px,1.55vw,22px);line-height:1.95;letter-spacing:.015em}
+.muted{color:var(--muted)}
+.section{padding:clamp(84px,10vw,150px) 0}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:56px;border-bottom:1px solid var(--line);padding-bottom:26px}
+.section-head .side{font-family:var(--latin);font-size:11px;letter-spacing:.24em;color:var(--muted);text-align:right;white-space:nowrap;line-height:1.9}
+
+/* Intro */
+.intro{background:linear-gradient(180deg,var(--paper) 0%,#f7f2ea 60%,var(--paper) 100%);position:relative}
+.intro-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(320px,.75fr);gap:clamp(48px,8vw,130px);align-items:start}
+.intro h2{line-height:1.48}
+.intro-body{padding-top:11px}
+.intro-body p:first-child{margin-top:0}
+.intro-body p{margin:0 0 20px;color:#564c42}
+.quote{margin:67px 0 0;padding:38px clamp(24px,4.8vw,66px) 40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:78px 1fr;gap:26px;align-items:start}
+.quote .mark{font-family:Georgia,serif;font-size:100px;line-height:.9;color:var(--gold);opacity:.65}
+.quote p{margin:0;font-family:var(--serif);font-size:clamp(27px,2.9vw,42px);line-height:1.62;font-weight:500;letter-spacing:.01em}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:74px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.principle{padding:30px clamp(18px,3.7vw,48px) 35px;border-left:1px solid var(--line)}
+.principle:first-child{border-left:0;padding-left:0}
+.principle .no{display:block;font-family:var(--latin);color:var(--gold);font-size:11px;letter-spacing:.2em;margin-bottom:18px}
+.principle h4{font-size:22px;margin-bottom:10px}
+.principle p{margin:0;color:var(--muted);font-size:14px;line-height:1.9}
+
+/* Tour */
+.tour{padding-top:clamp(80px,8vw,120px);background:#f3ede4;overflow:hidden}
+.tour-intro{max-width:720px;margin:-16px 0 74px;color:#5f554a;font-size:17px;line-height:1.95}
+.spot{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(290px,.74fr);gap:clamp(34px,5.7vw,86px);align-items:center;margin-bottom:clamp(86px,10vw,140px)}
+.spot--reverse{grid-template-columns:minmax(290px,.74fr) minmax(0,1.7fr)}
+.spot--reverse .spot-copy{order:1}
+.spot--reverse .spot-fig{order:2}
+.spot-copy .spot-no{display:flex;align-items:center;gap:16px;margin-bottom:23px;font-family:var(--latin);font-size:12px;letter-spacing:.22em;color:var(--gold)}
+.spot-copy .spot-no::after{content:"";display:block;width:36px;height:1px;background:var(--gold);opacity:.55}
+.spot-copy h3{margin-bottom:22px}
+.spot-copy p{margin:0 0 17px;color:#5e5348;line-height:1.95;font-size:15px;text-wrap:pretty}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:25px 0 0;padding:0;list-style:none}
+.tags li{border:1px solid rgba(36,28,22,.19);border-radius:99px;padding:6px 12px;font-size:12px;letter-spacing:.04em;color:#63584c;background:rgba(255,255,255,.22)}
+.spot-fig{margin:0;min-width:0}
+.shot-frame{position:relative;overflow:hidden;border-radius:22px;background:#ddd2c3;box-shadow:0 26px 65px -34px rgba(49,36,23,.36)}
+.spot-fig .shot-frame{aspect-ratio:1.48}
+.media-open{display:block;border:0;padding:0;margin:0;background:none;cursor:zoom-in;width:100%;height:100%;position:relative}
+.media-open img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.65,.25,1)}
+.media-open:hover img{transform:scale(1.025)}
+.media-open::after{content:"VIEW ↗";position:absolute;right:17px;top:17px;padding:8px 13px;border-radius:99px;background:rgba(22,18,14,.55);backdrop-filter:blur(9px);color:#fff7ec;font-family:var(--latin);font-size:10px;letter-spacing:.18em;opacity:0;transition:opacity .25s}
+.media-open:hover::after,.media-open:focus-visible::after{opacity:1}
+.media-open:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.figcap{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px 4px 0;font-family:var(--latin);font-size:10px;letter-spacing:.18em;color:var(--muted)}
+.figcap span:last-child{color:#9b8d7d}
+
+.details-head{margin:20px 0 32px;display:flex;align-items:baseline;justify-content:space-between;border-top:1px solid var(--line);padding-top:25px}
+.details-head h3{font-size:26px;letter-spacing:.04em}
+.details-head span{font-family:var(--latin);font-size:10px;letter-spacing:.22em;color:var(--muted)}
+.pair{display:grid;grid-template-columns:1.42fr 1fr;gap:28px;margin-bottom:29px}
+.triple{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-bottom:80px}
+.pair .shot-frame{height:clamp(290px,34.5vw,436px)}
+.triple .shot-frame{height:clamp(240px,24.5vw,304px);border-radius:17px}
+.detail{margin:0;min-width:0}
+.detail figcaption{padding:20px 2px 0}
+.detail .cap-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px}
+.detail .cap-top b{font-family:var(--latin);font-size:10px;letter-spacing:.2em;color:var(--gold);font-weight:600}
+.detail .cap-top span{font-family:var(--latin);font-size:9px;letter-spacing:.18em;color:#9d8d7c}
+.detail h4{font-size:24px;line-height:1.45;letter-spacing:-.01em}
+.triple .detail h4{font-size:22px}
+.detail p{margin:7px 0 0;font-size:13.5px;line-height:1.8;color:var(--muted)}
+
+/* Plan */
+.plan{background:radial-gradient(900px 600px at 85% 30%,rgba(180,141,97,.13),transparent 64%),var(--night);color:#f8f0e5;position:relative;overflow:hidden}
+.plan::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);background-size:82px 82px;mask-image:linear-gradient(to right,rgba(0,0,0,.65),transparent 76%);-webkit-mask-image:linear-gradient(to right,rgba(0,0,0,.65),transparent 76%);pointer-events:none}
+.plan .wrap{position:relative;z-index:1}
+.plan-grid{display:grid;grid-template-columns:minmax(0,.79fr) minmax(0,1.05fr);gap:clamp(48px,8vw,130px);align-items:center}
+.plan .kicker{color:var(--gold-soft)}
+.plan h2{font-size:clamp(44px,5vw,70px);line-height:1.45}
+.plan-copy>p:not(.kicker){color:#b9ae9f;margin:26px 0 36px;line-height:1.95;font-size:15px}
+.plan-list{display:flex;flex-direction:column;gap:0;margin:0;padding:0;list-style:none;border-top:1px solid rgba(248,240,229,.18)}
+.plan-list li{display:grid;grid-template-columns:83px 1fr;gap:20px;align-items:baseline;border-bottom:1px solid rgba(248,240,229,.15);padding:18px 0}
+.plan-list b{font-family:var(--latin);font-weight:500;font-size:10px;letter-spacing:.21em;color:var(--gold-soft)}
+.plan-list span{color:#e5dacb;font-size:13.5px;line-height:1.75}
+.plan-art{margin:0;min-width:0}
+.plan-art .shot-frame{background:#e4e1de;border-radius:24px;padding:11px;box-shadow:0 28px 80px -38px rgba(0,0,0,.8);border:1px solid rgba(255,255,255,.09);aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+.plan-art .media-open{display:flex;align-items:center;justify-content:center;border-radius:16px;overflow:hidden}
+.plan-art .media-open img{width:100%;height:100%;object-fit:contain}
+.plan-art .figcap{color:#a99c8b}
+.plan-art .figcap span:last-child{color:#857969}
+.cutaway-art .shot-frame{aspect-ratio:4/3;background:#e5ded5}
+
+/* Palette */
+.palette{background:linear-gradient(180deg,#ede5d9 0%,#f3ede4 100%);position:relative;overflow:hidden}
+.palette-top{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(310px,.74fr);gap:clamp(45px,9vw,140px);align-items:end;margin-bottom:59px}
+.palette-top p:not(.kicker){color:#5c5145;margin:0 0 3px;font-size:16px;line-height:1.95}
+.swatches{display:grid;grid-template-columns:repeat(8,1fr);gap:16px}
+.swatch{min-width:0}
+.swatch .chip{height:clamp(120px,14vw,176px);border-radius:100px 100px 14px 14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 16px 22px -18px rgba(47,35,24,.42)}
+.swatch .name{display:block;margin-top:17px;font-family:var(--serif);font-size:20px;font-weight:600;line-height:1.35;letter-spacing:.01em}
+.swatch code{display:block;margin-top:3px;font-family:var(--latin);font-size:10px;letter-spacing:.12em;color:#85786b}
+.palette-note{margin:19px 0 0;color:#8a7d6e;font-size:11px;letter-spacing:.04em}
+.materials{display:flex;flex-wrap:wrap;align-items:center;gap:8px 0;margin-top:44px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:#5e5348}
+.materials strong{font-family:var(--latin);font-size:10px;letter-spacing:.21em;color:var(--gold);font-weight:600;margin-right:28px}
+.materials span{padding:0 25px;border-left:1px solid rgba(36,28,22,.18)}
+.materials span:first-of-type{border-left:0;padding-left:0}
+
+/* Data */
+.data{background:#f3ede4}
+.data .section-head{margin-bottom:41px}
+.data-lead{max-width:740px;margin:-7px 0 47px;color:#5d5348;line-height:1.95}
+.numbers{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin-bottom:64px}
+.stat{padding:31px 20px 30px 0}
+.stat+.stat{padding-left:30px;border-left:1px solid var(--line)}
+.stat strong{display:block;font-family:var(--latin);font-weight:400;letter-spacing:-.045em;font-size:clamp(46px,5.1vw,74px);line-height:1.15;color:#2a2119}
+.stat span{display:block;margin-top:8px;font-size:13px;letter-spacing:.06em;color:#6e6256}
+.stat small{display:block;margin-top:3px;font-family:var(--latin);font-size:9px;letter-spacing:.18em;color:#998b7a}
+.mini-stats{display:flex;flex-wrap:wrap;gap:11px 29px;margin:-38px 0 52px;padding:0;list-style:none;font-family:var(--latin);font-size:10px;letter-spacing:.17em;color:#796c5d}
+.mini-stats li::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--gold);margin-right:9px;vertical-align:1px}
+.files{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.file{display:flex;align-items:flex-start;justify-content:space-between;gap:23px;padding:25px 28px 24px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.23);transition:background .25s ease,border-color .25s ease}
+.file:hover{background:rgba(255,255,255,.46);border-color:rgba(181,140,93,.68)}
+.file small{display:block;margin-bottom:7px;font-family:var(--latin);font-size:9px;letter-spacing:.21em;color:var(--gold);font-weight:600}
+.file strong{display:block;font-family:var(--latin);font-weight:600;font-size:16px;letter-spacing:.005em;line-height:1.4;overflow-wrap:anywhere}
+.file p{margin:7px 0 0;font-size:12.5px;line-height:1.75;color:var(--muted)}
+.file .arrow{flex:0 0 auto;margin-top:4px;font-family:var(--latin);color:var(--gold);font-size:21px;line-height:1}
+.note{margin:32px 0 0;padding:20px 26px;border-left:2px solid var(--gold);background:rgba(181,140,93,.08);color:#6f6254;font-size:12px;line-height:1.9}
+.note b{font-family:var(--latin);font-size:10px;letter-spacing:.19em;color:#8f6a40;margin-right:13px}
+.out-links{display:flex;flex-wrap:wrap;gap:13px;margin-top:38px}
+.out-links a{font-family:var(--latin);font-size:10px;letter-spacing:.17em;border-bottom:1px solid var(--gold);padding-bottom:5px;transition:color .2s}
+.out-links a:hover{color:var(--gold)}
+
+/* Close + footer */
+.closing{background:var(--night);color:#f8f0e5;padding:clamp(90px,10vw,145px) 0 40px;position:relative;overflow:hidden}
+.closing::after{content:"白";font-family:var(--serif);font-weight:600;position:absolute;right:-.04em;bottom:-.27em;font-size:clamp(230px,35vw,520px);line-height:1;color:rgba(241,225,204,.035);pointer-events:none}
+.closing .wrap{position:relative;z-index:1}
+.closing .kicker{color:var(--gold-soft)}
+.closing h2{font-size:clamp(44px,6.1vw,87px);line-height:1.42;margin-bottom:30px}
+.closing h2 em{font-style:normal;color:var(--gold-soft)}
+.closing>div>p:last-of-type{max-width:590px;color:#b7aa9a;font-size:15px;line-height:1.95;margin:0}
+.footer-bar{display:flex;align-items:center;justify-content:space-between;gap:25px;border-top:1px solid rgba(248,240,229,.2);margin-top:94px;padding-top:22px;font-family:var(--latin);font-size:9px;letter-spacing:.19em;color:#887d70}
+.footer-bar a{color:#cfb99d}
+
+/* Lightbox */
+.lightbox{border:0;background:transparent;color:#fff8ef;padding:0;max-width:none;max-height:none;width:100vw;height:100vh;margin:0}
+.lightbox::backdrop{background:rgba(10,8,6,.94);backdrop-filter:blur(8px)}
+.lightbox-shell{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:34px 84px 26px;gap:12px}
+.lightbox-img{max-width:100%;max-height:calc(100vh - 140px);object-fit:contain;border-radius:12px;box-shadow:0 30px 100px rgba(0,0,0,.45)}
+.lightbox-caption{font-family:var(--serif);font-size:16px;text-align:center;color:#e8dac7;min-height:30px}
+.lightbox-count{font-family:var(--latin);font-size:10px;letter-spacing:.2em;color:#9b8d7d}
+.lb-btn{position:fixed;top:50%;transform:translateY(-50%);border:1px solid rgba(255,255,255,.27);background:rgba(22,18,14,.38);color:#fff7ed;width:46px;height:46px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer;transition:background .2s,border-color .2s}
+.lb-btn:hover{background:rgba(181,140,93,.36);border-color:rgba(255,255,255,.65)}
+.lb-prev{left:22px}.lb-next{right:22px}
+.lb-close{position:fixed;top:22px;right:24px;transform:none}
+
+/* Responsive */
+@media(max-width:900px){
+  .hero h1{font-size:clamp(46px,6.85vw,72px)}
+  .nav-links{gap:19px}.nav-links a:not(.nav-cta){display:none}.brand small{display:none}
+  .intro-grid,.palette-top,.plan-grid{grid-template-columns:1fr;gap:35px}
+  .plan-copy>p:not(.kicker){margin-bottom:28px}
+  .quote{grid-template-columns:48px 1fr;gap:13px;margin-top:49px;padding-left:0;padding-right:0}.quote .mark{font-size:70px}
+  .spot,.spot--reverse{grid-template-columns:1fr;gap:28px}.spot--reverse .spot-copy{order:0}.spot--reverse .spot-fig{order:0}
+  .spot-fig .shot-frame{aspect-ratio:1.5}.tour-intro{margin-bottom:47px}
+  .pair{grid-template-columns:1fr}.pair .shot-frame{height:clamp(240px,57vw,440px)}
+  .triple{grid-template-columns:1fr}.triple .shot-frame{height:clamp(220px,58vw,380px)}
+  .swatches{grid-template-columns:repeat(4,1fr);gap:22px 16px}
+  .numbers{grid-template-columns:1fr 1fr}.stat{padding-left:0!important;border-left:0!important;padding-right:0;border-top:1px solid var(--line)}.stat:nth-child(-n+2){border-top:0}.stat:nth-child(even){padding-left:24px!important;border-left:1px solid var(--line)!important}
+  .files{grid-template-columns:1fr}
+  .principles{grid-template-columns:1fr}.principle{border-left:0!important;border-top:1px solid var(--line);padding:25px 0!important}.principle:first-child{border-top:0}
+  .scroll-cue,.hero-credit{display:none}.hero-inner{padding-bottom:72px}
+  .footer-bar{align-items:flex-start;flex-direction:column;gap:10px}
+  .lightbox-shell{padding:46px 18px 18px}.lightbox-img{max-height:calc(100vh - 140px)}.lb-prev{left:9px}.lb-next{right:9px}
+}
+@media(max-width:560px){
+  .wrap{width:min(var(--max),calc(100% - 38px))}
+  .nav{padding-left:20px;padding-right:20px}.brand{font-size:19px}.nav-cta{padding:8px 11px;font-size:9px}
+  .hero{min-height:680px;height:100vh;max-height:820px}.hero-inner{width:calc(100% - 38px);padding-bottom:57px}.hero h1{font-size:clamp(30px,8.9vw,50px);line-height:1.33}.hero-lead{line-height:1.8;letter-spacing:.06em}.hero-meta{gap:24px}.hero-meta strong{font-size:26px}.hero-meta span{font-size:8px;letter-spacing:.1em}.hero-rule{margin-top:26px}
+  .quote p{font-size:22px}.section-head{align-items:flex-start;flex-direction:column;gap:13px;margin-bottom:36px}.section-head .side{text-align:left}
+  .swatches{gap:19px 12px}.swatch .chip{height:102px}.swatch .name{font-size:16px}.swatch code{font-size:9px}
+  .materials strong{width:100%;margin-bottom:8px}.materials span{padding:0 12px}
+  .numbers{margin-bottom:38px}.stat strong{font-size:47px}.mini-stats{margin-top:-20px}.file{padding:20px 18px}
+  .lightbox-count{display:none}
+  .details-head h3{font-size:22px}.details-head span{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+@media print{
+  .nav,.progress,.scroll-cue,.hero-credit,.out-links,.lightbox{display:none!important}
+  body{background:#fff}.hero{height:240mm;page-break-after:always}.section{break-inside:avoid}.spot,.pair,.triple{break-inside:avoid}.closing{background:#17130f!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<nav class="nav" id="nav" aria-label="报告目录">
+  <a class="brand" href="#top">白沙珈序 <small>BAISHA JIAXU</small></a>
+  <div class="nav-links">
+    <a href="#intro">序 / 理念</a>
+    <a href="#tour">空间 / 漫游</a>
+    <a href="#plan">俯视 / 剖面</a>
+    <a href="#palette">材质 / 色谱</a>
+    <a href="#data">模型 / 交付</a>
+    <a class="nav-cta" href="renders/00_contact_sheet.jpg" target="_blank" rel="noopener">影像总览 ↗</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <img class="hero-bg" src="{{IMG:01_hero_living}}" alt="白沙珈序样板间客厅：奶油色圈绒沙发、椭圆洞石茶几与浅橡木整墙书架">
+  <div class="hero-inner">
+    <p class="hero-kicker">SPATIAL RECONSTRUCTION REPORT <span>／ 2026.12</span></p>
+    <h1>把平面图里的日常，<br><em>搭成</em>可以走进去的家。</h1>
+    <p class="hero-lead">白沙珈序 · 102–103㎡ 样板间｜三维视觉重建汇报</p>
+    <div class="hero-rule"></div>
+    <div class="hero-meta" aria-label="报告摘要">
+      <div class="item"><strong>09</strong><span>RENDERED VIEWS</span></div>
+      <div class="item"><strong>1,446</strong><span>MESH OBJECTS</span></div>
+      <div class="item"><strong>102–103㎡</strong><span>CONCEPT SHOW-FLAT</span></div>
+    </div>
+  </div>
+  <div class="hero-credit">VIEW 01 / LIVING ROOM<br>WARM MINIMALISM · OAK · TRAVERTINE</div>
+  <a class="scroll-cue" href="#intro" aria-label="向下浏览"><span>SCROLL TO EXPLORE</span><i></i></a>
+</header>
+
+<main>
+<section class="section intro" id="intro">
+  <div class="wrap">
+    <div class="intro-grid">
+      <div>
+        <p class="kicker">00 / THE IDEA</p>
+        <h2>从一张平面图，<br>到一处可感知的<br>生活现场。</h2>
+      </div>
+      <div class="intro-body">
+        <p class="lead">以原始户型图为尺度骨架，以参考影像为气质线索。我们在 Blender 中从空场景开始，逐一搭建墙体、柜体、家具、织物与灯光，让空间的感觉可以被完整地看见。</p>
+        <p>这不是简单地把参考图「变立体」，而是重新建立房间之间的关系：哪里开敞，哪里安静；哪里用光，哪里留白。最终得到的，既是一组可以用于汇报的成片，也是一个可以继续编辑的三维场景。</p>
+      </div>
+    </div>
+
+    <div class="quote">
+      <span class="mark" aria-hidden="true">“</span>
+      <p>不是复刻一张渲染图，<br>而是重建尺度、光与触感的关系。</p>
+    </div>
+
+    <div class="principles">
+      <div class="principle">
+        <span class="no">01 / SCALE</span>
+        <h4>从平面出发</h4>
+        <p>对照户型图与尺寸标注，先确定墙体、门窗、柜体和家具的落位。</p>
+      </div>
+      <div class="principle">
+        <span class="no">02 / TONE</span>
+        <h4>从影像取色</h4>
+        <p>奶油白、浅橡木、粉棕与鼠尾草绿，被收敛成统一的暖色底。</p>
+      </div>
+      <div class="principle">
+        <span class="no">03 / LIGHT</span>
+        <h4>让光成为材质</h4>
+        <p>17 盏灯与暖色天光穿过窗帘、柜体和玻璃，让空间有呼吸感。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tour" id="tour">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">01 / SPACE TOUR</p>
+        <h2>六个日常场景，<br>一种连续的松弛感。</h2>
+      </div>
+      <div class="side">VIEWS 01 — 07<br>SELECTED RENDERS</div>
+    </div>
+    <p class="tour-intro">温润的材质在房间之间延续，光线以不同的方式落下。沿着玄关、客厅、餐厨与书房，再到双卧与卫浴，每一次转身都保持在同一种柔和的语气里。</p>
+
+    <article class="spot">
+      <figure class="spot-fig">
+        <div class="shot-frame">
+          <button class="media-open js-lightbox" type="button" data-caption="01 / 客厅 — 奶油色圈绒沙发、椭圆石材茶几与浅橡木整墙书架" aria-label="放大查看客厅渲染图">
+            <img src="{{IMG:01_hero_living}}" alt="客厅：奶油色圈绒沙发、椭圆洞石茶几与浅橡木整墙书架" loading="lazy">
+          </button>
+        </div>
+        <figcaption class="figcap"><span>01 / LIVING ROOM</span><span>点击查看大图 ↗</span></figcaption>
+      </figure>
+      <div class="spot-copy">
+        <div class="spot-no">01 — LIVING</div>
+        <h3>让客厅成为<br>一处柔软的岛</h3>
+        <p>奶油色圈绒沙发围合出客厅的中心，低矮的椭圆石材茶几让视线自然流动；浅橡木整墙书架兼作收纳与背景，层板灯带和天花板里的线性光把氛围点亮。</p>
+        <ul class="tags"><li>圈绒沙发</li><li>石材茶几</li><li>整墙书架</li><li>线性暖光</li></ul>
+      </div>
+    </article>
+
+    <article class="spot spot--reverse">
+      <figure class="spot-fig">
+        <div class="shot-frame">
+          <button class="media-open js-lightbox" type="button" data-caption="02 / 开放餐厨 — 奶油色柜体、岩板餐桌与黄铜玻璃吊灯" aria-label="放大查看开放餐厨渲染图">
+            <img src="{{IMG:02_kitchen_dining}}" alt="开放餐厨：奶油色柜体、岩板餐桌、软包长凳与黄铜玻璃吊灯" loading="lazy">
+          </button>
+        </div>
+        <figcaption class="figcap"><span>02 / KITCHEN &amp; DINING</span><span>点击查看大图 ↗</span></figcaption>
+      </figure>
+      <div class="spot-copy">
+        <div class="spot-no">02 — KITCHEN &amp; DINING</div>
+        <h3>餐厨，是家的<br>第二客厅</h3>
+        <p>U 型厨房用连续的台面与吊柜暖光，串起备餐、烹饪与收纳。餐桌与岛台相接，圆弧桌角、软包长凳与布艺餐椅，围出亲密而不拥挤的相聚场。</p>
+        <ul class="tags"><li>U 型动线</li><li>餐岛相连</li><li>圆弧桌角</li><li>吊柜暖光</li></ul>
+      </div>
+    </article>
+
+    <div class="details-head">
+      <h3>在细节里，慢下来。</h3>
+      <span>MATERIAL · LIGHT · DAILY RITUALS</span>
+    </div>
+
+    <div class="pair">
+      <figure class="detail">
+        <div class="shot-frame">
+          <button class="media-open js-lightbox" type="button" data-caption="03 / 餐桌近景 — 花艺、玻璃器皿与黄铜吊灯" aria-label="放大查看餐桌近景渲染图">
+            <img src="{{IMG:03_dining_detail}}" alt="餐桌近景：花艺、烛台、玻璃器皿与黄铜吊灯" loading="lazy">
+          </button>
+        </div>
+        <figcaption>
+          <div class="cap-top"><b>03 / TABLE STILL LIFE</b><span>DINING DETAIL</span></div>
+          <h4>餐桌上的小风景</h4>
+          <p>花艺、玻璃器皿和烛光被收进同一幅画面，黄铜吊灯投下的暖光，为一日三餐补上一点仪式感。</p>
+        </figcaption>
+      </figure>
+      <figure class="detail">
+        <div class="shot-frame">
+          <button class="media-open js-lightbox" type="button" data-caption="06 / 书房角 — 整墙书架、长桌与窗边的阅读角" aria-label="放大查看书房角渲染图">
+            <img src="{{IMG:06_study_nook}}" alt="书房角：整墙开放书架、木色长桌、奶白单椅与窗边纱帘" loading="lazy">
+          </button>
+        </div>
+        <figcaption>
+          <div class="cap-top"><b>06 / STUDY NOOK</b><span>WORK &amp; READ</span></div>
+          <h4>把书墙，变成日常背景</h4>
+          <p>到顶书架把收纳也变成风景。窗边一张长桌、一把软椅，专注和发呆都有更自在的位置。</p>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="triple">
+      <figure class="detail">
+        <div class="shot-frame">
+          <button class="media-open js-lightbox" type="button" data-caption="04 / 主卧 — 奶油色软包、粉棕搭毯与暖光床头" aria-label="放大查看主卧渲染图">
+            <img src="{{IMG:04_master_bedroom}}" alt="主卧：奶油色软包床、粉棕搭毯与双侧暖光床头灯" loading="lazy">
+          </button>
+        </div>
+        <figcaption>
+          <div class="cap-top"><b>04 / MASTER BEDROOM</b><span>REST</span></div>
+          <h4>把喧闹留在门外</h4>
+          <p>奶油色软包、粉棕搭毯与石纹床头，叠出克制而柔软的睡眠场景。</p>
+        </figcaption>
+      </figure>
+      <figure class="detail">
+        <div class="shot-frame">
+          <button class="media-open js-lightbox" type="button" data-caption="05 / 次卧 — 木饰面、浅粉与鼠尾草绿" aria-label="放大查看次卧渲染图">
+            <img src="{{IMG:05_secondary_bedroom}}" alt="次卧：木饰面床头背景、浅色床品与粉绿抱枕" loading="lazy">
+          </button>
+        </div>
+        <figcaption>
+          <div class="cap-top"><b>05 / SECONDARY BEDROOM</b><span>CALM</span></div>
+          <h4>像清晨一样轻盈</h4>
+          <p>木饰面与小面积粉绿，把安静和清新同时留在次卧里。</p>
+        </figcaption>
+      </figure>
+      <figure class="detail">
+        <div class="shot-frame">
+          <button class="media-open js-lightbox" type="button" data-caption="07 / 卫浴 — 洞石肌理、玻璃淋浴隔断与黄铜细节" aria-label="放大查看卫浴渲染图">
+            <img src="{{IMG:07_bathroom}}" alt="卫浴：米色洞石肌理、玻璃淋浴隔断、壁龛与黄铜五金" loading="lazy">
+          </button>
+        </div>
+        <figcaption>
+          <div class="cap-top"><b>07 / BATHROOM</b><span>RITUAL</span></div>
+          <h4>让材质，安静说话</h4>
+          <p>连续的米色石材与通透玻璃，洗去视觉的杂色，只留下肌肤能感知的温度。</p>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section plan" id="plan">
+  <div class="wrap">
+    <div class="plan-grid">
+      <div class="plan-copy">
+        <p class="kicker">02 / CUTAWAY PLAN</p>
+        <h2>一眼看懂，<br>家的秩序。</h2>
+        <p>从俯视剖面回看整个家：玄关连接客厅与开放式餐厨，书房安静地退在客厅一侧；双卧与双卫则沿另一边展开。公共与私密之间，有一条清晰而自然的边界。</p>
+        <ul class="plan-list">
+          <li><b>PUBLIC</b><span>玄关 — 客厅 — 餐厨 — 书房<br>开放、连续、相互借景</span></li>
+          <li><b>PRIVATE</b><span>主卧 — 次卧 — 双卫<br>在动线尽头收束成安静的一翼</span></li>
+          <li><b>LIGHT</b><span>落地窗、纱帘与层板灯带<br>把日光与暖光分层引入</span></li>
+        </ul>
+      </div>
+      <figure class="plan-art">
+        <div class="shot-frame">
+          <button class="media-open js-lightbox" type="button" data-caption="08 / 俯视剖切 — 去掉天花遮挡，完整读出空间布局与家具落位" aria-label="放大查看俯视剖切渲染图">
+            <img src="{{IMG:08_cutaway_plan}}" alt="俯视剖切平面：客餐厨、书房、主卧、次卧与两个卫生间在同一张图上" loading="lazy">
+          </button>
+        </div>
+        <figcaption class="figcap"><span>08 / CUTAWAY PLAN · 俯视剖切</span><span>ORTHOGRAPHIC</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section plan" id="cutaway">
+  <div class="wrap">
+    <div class="plan-grid">
+      <div class="plan-copy">
+        <p class="kicker">02B / CUTAWAY MODEL · 1.35 M</p>
+        <h2>把天花拿掉，<br>让空间<br>自己说话。</h2>
+        <p>为同一套住宅再做一版「无顶剖切」：在离地约 1.35 m 的剖切面截去天花、门扇、窗帘与吊灯，保留墙体轮廓、通顶柜体与全部主要家具。它不是另一套户型，而是同一空间更适合俯瞰与沟通的第二视图。</p>
+        <ul class="plan-list">
+          <li><b>SCULPT</b><span>屋面、门扇与上部装饰移除<br>用 1.35 m 剖切面露出房间关系</span></li>
+          <li><b>PORTABLE</b><span>1,255 个网格对象 · 6.8 MB GLB<br>保留 66 个材质与 4 张图像纹理</span></li>
+          <li><b>USE</b><span>适合户型解读、体块推敲与快速预览<br>完整灯光与程序纹理仍以原 .blend 为准</span></li>
+        </ul>
+      </div>
+      <figure class="plan-art cutaway-art">
+        <div class="shot-frame">
+          <button class="media-open js-lightbox" type="button" data-caption="09 / 轴测剖切 — 移去天花与上部遮挡，以 1.35 m 剖切面呈现住宅的体块与空间关系" aria-label="放大查看轴测剖切渲染图">
+            <img src="{{IMG:09_cutaway_iso}}" alt="轴测剖切渲染：无顶的白沙珈序样板间，客餐厨、书房、双卧与双卫的关系一览无余" loading="lazy">
+          </button>
+        </div>
+        <figcaption class="figcap"><span>09 / CUTAWAY ISOMETRIC · 轴测剖切</span><span>NEW / PORTABLE GLB</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section palette" id="palette">
+  <div class="wrap">
+    <div class="palette-top">
+      <div>
+        <p class="kicker">03 / MATERIAL &amp; COLOUR</p>
+        <h2>温柔，<br>不等于没有层次。</h2>
+      </div>
+      <p>奶油白与浅橡木撑起空间底色，洞石灰和燕麦色把墙面与织物连接起来；粉棕、鼠尾草绿、黄铜与深胡桃，只在软装与细节处轻轻出现。温度，来自材质的相互衬托。</p>
+    </div>
+    <div class="swatches" aria-label="渲染取色色谱">
+      <div class="swatch"><div class="chip" style="background:#e9dfce"></div><span class="name">奶油白</span><code>#E9DFCE</code></div>
+      <div class="swatch"><div class="chip" style="background:#d8c8b3"></div><span class="name">燕麦色</span><code>#D8C8B3</code></div>
+      <div class="swatch"><div class="chip" style="background:#c7b5a1"></div><span class="name">洞石灰</span><code>#C7B5A1</code></div>
+      <div class="swatch"><div class="chip" style="background:#c59b6d"></div><span class="name">浅橡木</span><code>#C59B6D</code></div>
+      <div class="swatch"><div class="chip" style="background:#c69689"></div><span class="name">粉棕</span><code>#C69689</code></div>
+      <div class="swatch"><div class="chip" style="background:#a5ac8c"></div><span class="name">鼠尾草绿</span><code>#A5AC8C</code></div>
+      <div class="swatch"><div class="chip" style="background:#b18e59"></div><span class="name">黄铜</span><code>#B18E59</code></div>
+      <div class="swatch"><div class="chip" style="background:#6c503b"></div><span class="name">深胡桃</span><code>#6C503B</code></div>
+    </div>
+    <p class="palette-note">* 色谱为渲染画面取色示意，非官方标准色号。</p>
+    <div class="materials"><strong>TOUCH / 触感</strong><span>浅橡木饰面 · 自然纹理</span><span>洞石肌理 · 温柔哑光</span><span>圈绒与棉麻 · 柔软包裹</span><span>黄铜与玻璃 · 一点微光</span></div>
+  </div>
+</section>
+
+<section class="section data" id="data">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">04 / MODEL FILE</p>
+        <h2>一间家的数字骨架。</h2>
+      </div>
+      <div class="side">BLENDER 4.5 LTS<br>EDITABLE SCENE</div>
+    </div>
+    <p class="data-lead">这座「家」由 1,446 个独立网格对象组成，保留了从硬装、定制柜体到软装、艺术品的分门别类。它既能输出成片，也能继续修改、调整和扩展。</p>
+    <div class="numbers">
+      <div class="stat"><strong>1,446</strong><span>网格对象</span><small>MESH OBJECTS</small></div>
+      <div class="stat"><strong>22,959</strong><span>多边形</span><small>POLYGONS</small></div>
+      <div class="stat"><strong>25,737</strong><span>顶点</span><small>VERTICES</small></div>
+      <div class="stat"><strong>85</strong><span>材质槽</span><small>MATERIAL SLOTS</small></div>
+    </div>
+    <ul class="mini-stats">
+      <li>17 LIGHTS</li><li>8 CAMERAS</li><li>13 COLLECTIONS</li><li>9 FINAL RENDERS</li><li>11.0 MB BLEND</li><li>11.2 MB COLOR GLB</li><li>6.8 MB CUTAWAY GLB</li>
+    </ul>
+
+    <div class="files">
+      <a class="file" href="baisha_jiaxu_model.blend" download>
+        <div><small>EDITABLE / 原工程</small><strong>baisha_jiaxu_model.blend</strong><p>完整场景、材质节点、灯光、灯光组与 8 个命名相机，可继续编辑。</p></div><span class="arrow">↗</span>
+      </a>
+      <a class="file" href="baisha_jiaxu_model.glb" download>
+        <div><small>PORTABLE / 通用模型</small><strong>baisha_jiaxu_model.glb</strong><p>供预览器与其他三维软件使用；保留几何与基础材质，灯光和程序纹理以 .blend 为准。</p></div><span class="arrow">↗</span>
+      </a>
+      <a class="file" href="baisha_jiaxu_cutaway.glb" download>
+        <div><small>CUTAWAY / 无顶剖切模型</small><strong>baisha_jiaxu_cutaway.glb</strong><p>离地约 1.35 m 剖切：1,255 个网格、66 个材质；无顶、无门扇与软装上部遮挡，适合俯瞰户型与快速预览。</p></div><span class="arrow">↗</span>
+      </a>
+      <a class="file" href="renders/09_cutaway_iso.png" target="_blank" rel="noopener">
+        <div><small>ISOMETRIC / 轴测剖切</small><strong>09_cutaway_iso.png</strong><p>用一张 4:3 的轴测剖切渲染，快速读懂同一个家的另一种观看方式。</p></div><span class="arrow">↗</span>
+      </a>
+      <a class="file" href="renders/00_contact_sheet.jpg" target="_blank" rel="noopener">
+        <div><small>STORYBOARD / 影像总览</small><strong>00_contact_sheet.jpg</strong><p>9 个视角的一页式总览，适合快速预览与汇报开场。</p></div><span class="arrow">↗</span>
+      </a>
+      <a class="file" href="README.md" target="_blank">
+        <div><small>GUIDE / 交付说明</small><strong>README.md</strong><p>项目结构、文件用途、复核方式与重建口径。</p></div><span class="arrow">↗</span>
+      </a>
+    </div>
+
+    <p class="note"><b>RECONSTRUCTION SCOPE</b>本模型为基于平面图与参考影像的概念级三维重建，尺寸与细部由图像关系推定，并非实测或施工级数据。成片用于视觉沟通与方案汇报，不作为测绘、施工或交付依据。</p>
+    <div class="out-links">
+      <a href="renders/01_hero_living.png" target="_blank" rel="noopener">PNG 原图</a>
+      <a href="renders/00_contact_sheet.jpg" target="_blank" rel="noopener">查看联系表</a>
+      <a href="scripts/" target="_blank">生成脚本</a>
+      <a href="#top">回到开头 ↑</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="closing" id="closing">
+  <div class="wrap">
+    <p class="kicker">05 / END NOTE</p>
+    <h2>平面图是起点，<br><em>住进去</em>才是答案。</h2>
+    <p>白沙珈序 102–103㎡ 样板间 · 三维重建汇报。愿这份可被看见、被放大、被继续编辑的空间，为下一次沟通打开一个更直观的起点。</p>
+    <div class="footer-bar">
+      <span>BAISHA JIAXU · SPATIAL RECONSTRUCTION REPORT · 2026.12</span>
+      <span>CONCEPT VISUALIZATION · NOT FOR CONSTRUCTION · <a href="#top">BACK TO TOP ↑</a></span>
+    </div>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="渲染大图查看">
+  <div class="lightbox-shell">
+    <img class="lightbox-img" id="lightbox-img" alt="">
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+    <div class="lightbox-count" id="lightbox-count"></div>
+  </div>
+  <button class="lb-btn lb-prev" id="lightbox-prev" type="button" aria-label="上一张">‹</button>
+  <button class="lb-btn lb-next" id="lightbox-next" type="button" aria-label="下一张">›</button>
+  <button class="lb-btn lb-close" id="lightbox-close" type="button" aria-label="关闭">×</button>
+</dialog>
+
+<script>
+(function () {
+  var nav = document.getElementById('nav');
+  var progress = document.getElementById('progress');
+  function onScroll() {
+    var y = window.scrollY || window.pageYOffset || 0;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    nav.classList.toggle('is-scrolled', y > 36);
+    progress.style.width = (max > 0 ? Math.min(100, (y / max) * 100) : 0) + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive: true});
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  var triggers = Array.prototype.slice.call(document.querySelectorAll('.js-lightbox'));
+  var dlg = document.getElementById('lightbox');
+  var full = document.getElementById('lightbox-img');
+  var cap = document.getElementById('lightbox-caption');
+  var count = document.getElementById('lightbox-count');
+  var current = 0;
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+  function show(i) {
+    current = (i + triggers.length) % triggers.length;
+    var tr = triggers[current];
+    var im = tr.querySelector('img');
+    full.src = im.currentSrc || im.src;
+    full.alt = im.alt || '';
+    cap.textContent = tr.getAttribute('data-caption') || im.alt || '';
+    count.textContent = pad(current + 1) + ' / ' + pad(triggers.length);
+  }
+  triggers.forEach(function (tr, i) {
+    tr.addEventListener('click', function () { show(i); if (dlg.showModal) { dlg.showModal(); } });
+  });
+  document.getElementById('lightbox-prev').addEventListener('click', function () { show(current - 1); });
+  document.getElementById('lightbox-next').addEventListener('click', function () { show(current + 1); });
+  document.getElementById('lightbox-close').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) { dlg.close(); } });
+  document.addEventListener('keydown', function (e) {
+    if (!dlg.open) { return; }
+    if (e.key === 'ArrowLeft') { show(current - 1); }
+    if (e.key === 'ArrowRight') { show(current + 1); }
+  });
+})();
+</script>
+</body>
+</html>

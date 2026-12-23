@@ -1,0 +1,77 @@
+{
+  "project": "白沙珈序 102–103㎡ 样板间 · 剖切展示模型",
+  "cut_height_m": 1.35,
+  "source": "baisha_jiaxu_model.blend",
+  "glb_export": "baisha_jiaxu_cutaway.glb",
+  "blend_export": "baisha_jiaxu_cutaway.blend",
+  "glb_bytes": 7080712,
+  "mesh_objects": 1255,
+  "materials": 66,
+  "textures": 4,
+  "glb_materials_without_colour": [],
+  "glb_export_material_mode": "PBR colour fallback + image textures; no Blender procedural node shaders",
+  "glb_fallback_materials": 33,
+  "removed_objects": 216,
+  "removed_by_reason": {
+    "ceiling_or_opening_fit_out": 81,
+    "cutaway_curtains_or_chandelier": 49,
+    "entirely_above_cut": 37,
+    "outside_apartment_scope": 20,
+    "studio_rig": 25,
+    "wall_mirror_above_section": 4
+  },
+  "trimmed_objects": 71,
+  "trim_examples": [
+    {
+      "object": "south_master_wall_left",
+      "old_top": 2.78,
+      "new_top": 2.065
+    },
+    {
+      "object": "south_master_wall_right",
+      "old_top": 2.78,
+      "new_top": 2.065
+    },
+    {
+      "object": "west_wall_low",
+      "old_top": 2.78,
+      "new_top": 2.065
+    },
+    {
+      "object": "west_wall_high",
+      "old_top": 2.78,
+      "new_top": 2.065
+    },
+    {
+      "object": "east_wall",
+      "old_top": 2.78,
+      "new_top": 2.065
+    },
+    {
+      "object": "north_wall_4_5",
+      "old_top": 2.78,
+      "new_top": 2.065
+    },
+    {
+      "object": "north_wall_bath1_sill",
+      "old_top": 1.48,
+      "new_top": 1.415
+    },
+    {
+      "object": "north_wall_5_62",
+      "old_top": 2.78,
+      "new_top": 2.065
+    },
+    {
+      "object": "north_wall_8_5",
+      "old_top": 2.78,
+      "new_top": 2.065
+    },
+    {
+      "object": "north_wall_bath2_sill",
+      "old_top": 1.45,
+      "new_top": 1.4
+    }
+  ],
+  "notes": "Walls and glazing cut at 1.35 m; ceilings, light fittings, doors, art, curtains, chandelier and wall mirrors removed; joinery and furniture retained."
+}
