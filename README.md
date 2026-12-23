@@ -18,6 +18,20 @@
 | [analysis/model_stats.json](analysis/model_stats.json) | 模型对象、面数、集合和导出的统计。 |
 | [analysis/cutaway_stats.json](analysis/cutaway_stats.json) | 剖切模型的对象、材质、贴图与剖切统计。 |
 
+## 页面预览
+
+以下截图取自实际运行的 [index.html](index.html)：桌面端 1440×1000，移动端 390×844。为保持 README 的通用表述，截图时只隐藏了悬浮项目字标、封面案例副标题与面积统计；页面内容、成片、配色与排版均未改动。点击图片可查看原尺寸。
+
+| 首页 · 开场 | 空间漫游 · 客厅 |
+|:---:|:---:|
+| [![首页：暖木客厅与开场标题](docs/showcase/01_home.png)](docs/showcase/01_home.png) | [![空间漫游：客厅里的弧形沙发、书架与暖光](docs/showcase/02_living.png)](docs/showcase/02_living.png) |
+| **餐厨 · 第二客厅** | **剖切轴测 · 看清空间关系** |
+| [![餐厨近景：U 型厨房、岛台长桌与玻璃吊灯](docs/showcase/03_kitchen.png)](docs/showcase/03_kitchen.png) | [![剖切轴测：去掉天花后的住宅体块与家具落位](docs/showcase/04_cutaway.png)](docs/showcase/04_cutaway.png) |
+| **材质色谱 · 温柔但有层次** | **移动端 · 同样的阅读体验** |
+| [![材质色谱：奶油白、燕麦色、洞石灰、浅橡木等八个色样](docs/showcase/05_palette.png)](docs/showcase/05_palette.png) | [![移动端首页：窄屏单列排版](docs/showcase/06_mobile.png)](docs/showcase/06_mobile.png) |
+
+截图由 [scripts/capture_readme_showcase.py](scripts/capture_readme_showcase.py) 生成，存放在 [docs/showcase/](docs/showcase/)。
+
 ## 设计概念
 
 - **整体气质**：奶油原木的安静底色，叠加香槟金、蜂蜜色木饰面与少量橄榄绿 / 豆沙粉，以日落暖光统一客餐厅、卧室与书房。
@@ -124,6 +138,7 @@ baisha_jiaxu_sample/
 │  ├─ 08_cutaway_plan.{png,jpg}
 │  └─ 09_cutaway_iso.{png,jpg}
 ├─ assets/textures/                ← 用户提供的装饰画与 pegboard 贴图
+├─ docs/showcase/                  ← README 用的页面截图（桌面与移动端）
 ├─ scripts/                        ← 生成、渲染、导出与报告脚本
 ├─ analysis/                       ← 机位清单、模型统计、QA 截图与过程草稿
 ├─ skill/blender-house-reconstruction/  ← 可复用的专属 Skill 与参考脚本
