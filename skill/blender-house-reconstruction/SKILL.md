@@ -164,7 +164,7 @@ glTF 导出器不认 Blender 的任意程序节点链。不做处理会得到一
   - `scripts\build_manifest.py`、`build_contact_sheet.py`、`build_report.py`、`preview_report.py`
   - `scripts\verify_glb_color.py`、`verify_cutaway_glb.py`
   - `README.md`、`analysis\render_manifest.json`、`analysis\cutaway_stats.json`
-- 地理落位实例：`E:\ai_coding_projects\baisha_jiaxu_geo_demo`（Geo Fieldnote 001）
+- 可运行地理落位实例（随仓库）：[examples/baisha_jiaxu_geo_demo](https://github.com/deliluo-long/blender-house-reconstruction/tree/main/examples/baisha_jiaxu_geo_demo)（Geo Fieldnote 001；本机源目录 `E:\ai_coding_projects\baisha_jiaxu_geo_demo`）
   - `app.js` 的 `buildModelMatrix()`、`computeView()`、`loadModel()`、`useModel()` 和 `qa_site.py`
   - 可复用实现：`references/scripts/cesium_geo_placement.js`、`inspect_glb_geo.py`、`qa_cesium_site.py`
   - 完整流程与样本：`references/cesium-glb-geolocation.md`、`references/sample-output/cesium_cutaway_placement.json`

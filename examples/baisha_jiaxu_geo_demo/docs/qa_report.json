@@ -1,0 +1,77 @@
+{
+  "console": [],
+  "shots": [
+    "01_overview_desktop.png",
+    "02_site_desktop.png",
+    "03_top_desktop.png",
+    "04_full_model_desktop.png",
+    "05_method_dialog_desktop.png",
+    "06_mobile_hero.png",
+    "07_mobile_map.png"
+  ],
+  "checks": {
+    "http_status": 200,
+    "overview_camera": {
+      "heading": 27.99999999999999,
+      "pitch": -51.00000000000001,
+      "height": 476.0706236171702,
+      "currentView": "overview",
+      "currentModel": "cutaway"
+    },
+    "desktop_overflow": {
+      "doc": 1440,
+      "view": 1440,
+      "panelScrollH": 1114,
+      "panelClientH": 768,
+      "loaderHidden": "hidden"
+    },
+    "site_camera": {
+      "heading": 31.999999999999993,
+      "pitch": -31.000000000000007,
+      "height": 13.468467509472115,
+      "currentView": "site",
+      "currentModel": "cutaway"
+    },
+    "top_camera": {
+      "heading": 360,
+      "pitch": -89.60000000000053,
+      "height": 24.449415138875683,
+      "currentView": "top",
+      "currentModel": "cutaway"
+    },
+    "full_model_after_click": {
+      "heading": 31.999999999999993,
+      "pitch": -31.000000000000007,
+      "height": 13.468467509472115,
+      "currentView": "site",
+      "currentModel": "full"
+    },
+    "dialog_open": true,
+    "dialog_closed": true,
+    "auto_dive": {
+      "currentView": "site",
+      "search": "?view=site&model=cutaway",
+      "model": "cutaway",
+      "camera": {
+        "heading": 31.999999999999993,
+        "pitch": -31.000000000000007,
+        "height": 13.468467509472115,
+        "currentView": "site",
+        "currentModel": "cutaway"
+      }
+    },
+    "mobile_overflow": {
+      "doc": 390,
+      "view": 390,
+      "bodyH": 1887,
+      "mapH": 658.3125,
+      "mapTopFromPageTop": 1229.015625
+    },
+    "mobile_overflow_after_scroll": {
+      "doc": 390,
+      "view": 390,
+      "scrollY": 1043
+    },
+    "console_error_count": 0
+  }
+}

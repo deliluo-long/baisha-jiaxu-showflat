@@ -1,6 +1,6 @@
 # 把住宅 GLB 放回街区：CesiumJS 地理落位与交互预览
 
-把已经导出的住宅 GLB 按 **1 个单位 = 1 米**放进 WGS 84 地球，用卫星影像查看周边关系，并支持街区／地块／俯瞰视角、剖切／全彩切换和来源说明。参考实现是 `baisha_jiaxu_geo_demo`（Geo Fieldnote 001）。
+把已经导出的住宅 GLB 按 **1 个单位 = 1 米**放进 WGS 84 地球，用卫星影像查看周边关系，并支持街区／地块／俯瞰视角、剖切／全彩切换和来源说明。仓库内可运行实例：[examples/baisha_jiaxu_geo_demo](https://github.com/deliluo-long/blender-house-reconstruction/tree/main/examples/baisha_jiaxu_geo_demo)（Geo Fieldnote 001）。
 
 > **边界先说清**：这条流程解决的是「按米制建模 → 1:1 放入地理坐标 → 与底图同尺度显示」。它不证明重建尺寸等于实测尺寸，也不把公开网页坐标升级为测绘成果。落位必须标成「概念落位 / 非测绘成果」。
 

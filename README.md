@@ -17,6 +17,17 @@
 | [analysis/render_manifest.json](analysis/render_manifest.json) | 9 个机位的尺寸、采样、位置、朝向、镜头和曝光清单。 |
 | [analysis/model_stats.json](analysis/model_stats.json) | 模型对象、面数、集合和导出的统计。 |
 | [analysis/cutaway_stats.json](analysis/cutaway_stats.json) | 剖切模型的对象、材质、贴图与剖切统计。 |
+| [examples/baisha_jiaxu_geo_demo/](examples/baisha_jiaxu_geo_demo/) | **CesiumJS 地理落位示例**：把两版 GLB 按 1:1 米制比例放进白沙洲 WGS 84 卫星影像，可切三视角与剖切／全彩。 |
+
+## CesiumJS 地理落位示例
+
+[examples/baisha_jiaxu_geo_demo/README.md](examples/baisha_jiaxu_geo_demo/README.md) 是可独立运行的 CesiumJS 1.148.1 示例，完整保留本地运行时、两套 GLB、桌面／移动验收截图和 `qa_site.py`。在示例目录运行 `serve.cmd`，或执行：
+
+```powershell
+python -m http.server 8787 --bind 127.0.0.1
+```
+
+然后打开 <http://127.0.0.1:8787/>。这是本地静态文件服务，不是后端；Cesium 与 GLB 均为本地资源，卫星底图需联网加载 Esri World Imagery。坐标来自公开资料换算，仅为概念级落位，不是测绘成果。可复用的定位代码、GLB 包围盒审计脚本、Playwright 验收脚本与流程说明收录在 [配套 Skill](skill/blender-house-reconstruction/SKILL.md)。
 
 ## 页面预览
 
@@ -143,6 +154,7 @@ baisha_jiaxu_sample/
 ├─ docs/showcase/                  ← README 用的页面截图（桌面与移动端）
 ├─ scripts/                        ← 生成、渲染、导出与报告脚本
 ├─ analysis/                       ← 机位清单、模型统计、QA 截图与过程草稿
+├─ examples/baisha_jiaxu_geo_demo/  ← CesiumJS 1:1 地理落位交互示例（可独立运行）
 ├─ skill/blender-house-reconstruction/  ← 可复用的专属 Skill 与参考脚本
 └─ README.md
 ```

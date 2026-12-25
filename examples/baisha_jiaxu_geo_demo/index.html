@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="把白沙嘉序样板间的 1:1 三维模型，放回武汉白沙洲的卫星影像之中。一个带坐标依据与来源说明的地理落位演示。">
+  <meta property="og:title" content="把一间样板间，放回白沙洲。 | Geo Fieldnote 001">
+  <meta property="og:description" content="WGS 84 · 30.480077°N, 114.272462°E。Blender 住宅模型 × Cesium 实景地理沙盘。">
+  <meta property="og:image" content="assets/img/og-preview.jpg">
+  <title>把一间样板间，放回白沙洲。 | Geo Fieldnote 001</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="vendor/cesium/Widgets/widgets.css">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    window.CESIUM_BASE_URL = './vendor/cesium/';
+  </script>
+  <script defer src="vendor/cesium/Cesium.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#map-stage">跳到地图</a>
+
+  <div class="app" id="app">
+    <aside class="field-panel" aria-label="项目档案">
+      <header class="masthead">
+        <a class="brand" href="#top" aria-label="Geo Fieldnote 首页">
+          <svg class="brand-mark" viewBox="0 0 38 38" aria-hidden="true">
+            <circle cx="19" cy="19" r="14.5" fill="none" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M19 1.5v10M19 26.5v10M1.5 19h10M26.5 19h10" fill="none" stroke="currentColor" stroke-width="1.2"/>
+            <circle cx="19" cy="19" r="4.2" fill="none" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M19 12.5l2.2 4.3 4.3 2.2-4.3 2.2L19 25.5l-2.2-4.3L12.5 19l4.3-2.2z" fill="var(--accent)" stroke="none"/>
+          </svg>
+          <span class="brand-copy">
+            <span class="brand-name">GEO FIELDNOTE</span>
+            <span class="brand-sub">地理落位档案 / VOL. 001</span>
+          </span>
+        </a>
+        <span class="edition">WUHAN · 2026</span>
+      </header>
+
+      <div class="panel-scroll" id="top">
+        <section class="hero" aria-labelledby="hero-title">
+          <p class="eyebrow">
+            <span>武汉 · 白沙洲</span><i aria-hidden="true"></i><span>30°28′N</span>
+          </p>
+          <h1 id="hero-title">把一间样板间，<br><em>放回</em>白沙洲。</h1>
+          <p class="lede">用公开地块坐标为锚，把 1:1 的住宅三维模型放回真实卫星影像。远近、屋顶与街区，第一次出现在同一张图里。</p>
+
+          <section class="anchor-card" aria-labelledby="anchor-title">
+            <header class="anchor-head">
+              <span id="anchor-title"><b>01</b> / 地理锚点</span>
+              <span class="datum">WGS 84 <i>·</i> EPSG:4326</span>
+            </header>
+            <div class="latlon-grid">
+              <div>
+                <span class="coord-key">LAT <small>/ 纬度</small></span>
+                <strong>30.480077<span>° N</span></strong>
+              </div>
+              <div>
+                <span class="coord-key">LON <small>/ 经度</small></span>
+                <strong>114.272462<span>° E</span></strong>
+              </div>
+            </div>
+            <div class="anchor-readout">
+              <span>30° 28′ 48.28″ N</span>
+              <span>114° 16′ 20.86″ E</span>
+              <span class="lock"><i></i>ANCHOR LOCKED</span>
+            </div>
+          </section>
+
+          <div class="hero-actions">
+            <button class="btn btn-primary" type="button" data-view-target="site" aria-label="把镜头落到地块模型">
+              <span>把镜头落到地块</span>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="text-link" id="open-method" type="button">
+              这个点怎么来的？
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M6 3h7v7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+
+          <div class="metrics" aria-label="三个关键事实">
+            <div class="metric">
+              <strong>1<span>:</span>1</strong>
+              <span>模型比例</span>
+            </div>
+            <div class="metric">
+              <strong>11.12<span>×</span>10.24</strong>
+              <span>占地 / m</span>
+            </div>
+            <div class="metric">
+              <strong>≈112<span>m</span></strong>
+              <span>距党校检索点</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="method" aria-labelledby="method-title">
+          <div class="section-heading">
+            <span class="section-kicker"><b>02</b> / 定位路径</span>
+            <h2 id="method-title">从一句地址，<br>到影像里的这一块地。</h2>
+          </div>
+          <ol class="steps">
+            <li>
+              <span class="step-no">01</span>
+              <div>
+                <h3>读地址</h3>
+                <p>房天下列出：白沙三路与白沙西路交汇处，区委党校西侧地块。</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-no">02</span>
+              <div>
+                <h3>取坐标</h3>
+                <p>读取楼盘页内嵌地理字段，保留原始 BD‑09 值，换算为 WGS‑84。</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-no">03</span>
+              <div>
+                <h3>对影像</h3>
+                <p>点位落在道路间的绿地上，与党校地图检索点相距约 112 m，可作旁证。</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <section class="field-note" aria-label="数据说明">
+          <div class="note-symbol" aria-hidden="true">!</div>
+          <div>
+            <strong>这是概念级地理落位，不是测绘成果。</strong>
+            <p>模型来自公开户型与参考画面推演，展示的是单套样板间；不代表整个地块、小区规划或真实楼栋。卫星底图日期未知，工程与产权判断请以实测和官方审批为准。</p>
+          </div>
+        </section>
+      </div>
+
+      <footer class="panel-footer">
+        <span>FIELDNOTE 001 <i>/</i> GIS × ARCHIVE</span>
+        <button type="button" id="open-sources">来源与口径 <span aria-hidden="true">↗</span></button>
+      </footer>
+    </aside>
+
+    <main class="map-stage" id="map-stage" aria-label="三维地理沙盘">
+      <div id="cesiumContainer" aria-label="Cesium 实景地图与三维模型"></div>
+      <div class="map-wash" aria-hidden="true"></div>
+
+      <header class="map-topbar">
+        <div class="map-sign">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <div>
+            <span class="map-sign-title">REAL-SCENE REGISTRATION</span>
+            <span class="map-sign-sub">实景落位 · 交互沙盘</span>
+          </div>
+        </div>
+        <div class="view-tabs" role="group" aria-label="视角选择">
+          <button type="button" data-view="overview" aria-pressed="false"><span class="tab-cn">街区</span><span class="tab-en">CONTEXT</span></button>
+          <button type="button" data-view="site" aria-pressed="true"><span class="tab-cn">地块</span><span class="tab-en">SITE</span></button>
+          <button type="button" data-view="top" aria-pressed="false"><span class="tab-cn">俯瞰</span><span class="tab-en">PLAN</span></button>
+        </div>
+        <div class="model-tabs" role="group" aria-label="模型版本">
+          <button type="button" data-model="cutaway" aria-pressed="true">剖切</button>
+          <button type="button" data-model="full" aria-pressed="false">全彩</button>
+        </div>
+      </header>
+
+      <div class="site-reticle" id="site-reticle" aria-hidden="true">
+        <span class="reticle-ring r1"></span>
+        <span class="reticle-ring r2"></span>
+        <span class="reticle-tick t1"></span><span class="reticle-tick t2"></span>
+        <span class="reticle-tick t3"></span><span class="reticle-tick t4"></span>
+        <span class="reticle-tag">SITE ANCHOR <i>·</i> 1:1</span>
+      </div>
+
+      <div class="map-bottom">
+        <section class="map-card coord-card" aria-label="当前视角与地理基准">
+          <div class="map-card-top">
+            <span><i class="dot"></i>LOCAL ENU / WGS 84</span>
+            <span class="accuracy">CONCEPT · NOT SURVEY GRADE</span>
+          </div>
+          <div class="site-name">武汉 · 洪山区 <span>/</span> 白沙三路 × 白沙西路</div>
+          <div class="hud-row" aria-live="off">
+            <div><span>视高 <small>ALT</small></span><strong id="hud-alt">—</strong></div>
+            <div><span>俯仰 <small>PITCH</small></span><strong id="hud-pitch">—</strong></div>
+            <div><span>方位 <small>HDG</small></span><strong id="hud-heading">—</strong></div>
+            <div><span>视距 <small>RANGE</small></span><strong id="hud-range">—</strong></div>
+          </div>
+        </section>
+
+        <div class="map-toolbar">
+          <div class="gesture-hint"><kbd>左键</kbd> 旋转 <span>·</span> <kbd>右键</kbd> 平移 <span>·</span> <kbd>滚轮</kbd> 缩放</div>
+          <div class="model-legend">
+            <span class="legend-swatch swatch-cutaway"></span> 1.35 m 剖切
+            <span class="legend-sep">/</span>
+            <span class="legend-swatch swatch-full"></span> 完整彩模
+            <span class="legend-scale">SAE 1:1</span>
+          </div>
+        </div>
+
+        <div class="compass-cluster" aria-label="比例尺与指北针">
+          <div class="scale">
+            <div class="scale-bar" id="scale-bar"></div>
+            <span id="scale-label">20 m</span>
+          </div>
+          <div class="compass">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width=".7" opacity=".55"/>
+              <path d="M32 7v6M32 51v6M7 32h6M51 32h6" fill="none" stroke="currentColor" stroke-width=".8" opacity=".55"/>
+              <g id="compass-rose">
+                <path d="M32 14l5.5 20L32 29.5 26.5 34z" fill="var(--accent)"/>
+                <path d="M32 50l-4.4-16L32 36.5l4.4-2.5z" fill="currentColor" opacity=".45"/>
+                <text x="32" y="11.5" text-anchor="middle" font-size="7.5" font-family="Arial, sans-serif" font-weight="700" fill="currentColor">N</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="map-loading" id="map-loading" role="status" aria-live="polite">
+        <div class="loader-inner">
+          <svg class="loader-glyph" viewBox="0 0 80 80" aria-hidden="true">
+            <circle cx="40" cy="40" r="30" fill="none" stroke="currentColor" stroke-width=".8" opacity=".35" stroke-dasharray="2 5"/>
+            <circle cx="40" cy="40" r="21" fill="none" stroke="currentColor" stroke-width=".8" opacity=".55"/>
+            <path d="M40 8v18M40 54v18M8 40h18M54 40h18" fill="none" stroke="currentColor" stroke-width="1"/>
+            <path d="M40 25l4.2 10.8L55 40l-10.8 4.2L40 55l-4.2-10.8L25 40l10.8-4.2z" fill="var(--accent)"/>
+          </svg>
+          <p class="loader-eyebrow">GEO FIELDNOTE / 001</p>
+          <p class="loader-title">正在把样板间放回白沙洲</p>
+          <div class="loader-progress"><i id="loader-progress-bar"></i></div>
+          <p class="loader-status" id="loader-status">确认 WGS 84 锚点…</p>
+          <p class="loader-error" id="loader-error" hidden></p>
+        </div>
+      </div>
+
+      <div class="sr-only" id="live-status" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <dialog class="method-dialog" id="method-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-panel">
+      <header class="dialog-head">
+        <div>
+          <p class="eyebrow"><span>FIELDNOTE / METHOD</span><i aria-hidden="true"></i><span>01</span></p>
+          <h2 id="dialog-title">这个点，<br>是怎么定下来的？</h2>
+        </div>
+        <button class="dialog-close" id="close-method" type="button" aria-label="关闭说明">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+      <div class="dialog-scroll">
+        <section class="dialog-section">
+          <span class="dialog-kicker">A / 一条可追溯的线索</span>
+          <p>在 360 搜索检索楼盘名，房天下楼盘页给出的地址为“洪山区白沙三路与白沙西路交汇处（洪山区委党校西侧地块）”。页面中的 JSON‑LD <code>Place.geo</code> 字段含有一组经纬度；把它作为公共来源里最具体的空间线索。</p>
+          <div class="source-callout">
+            <span class="source-flag">主来源</span>
+            <div>
+              <strong>房天下 · 武汉城建·白沙嘉序楼盘页</strong>
+              <a href="https://wuhan.newhouse.fang.com/loupan/2610173532.htm" target="_blank" rel="noopener noreferrer">wuhan.newhouse.fang.com/loupan/2610173532.htm ↗</a>
+              <small>查阅日期 2026‑12‑24；页面内容与标价会变化，本文只采用位置字段与地块地址。</small>
+            </div>
+          </div>
+        </section>
+
+        <section class="dialog-section">
+          <span class="dialog-kicker">B / 同一位置，三种坐标口径</span>
+          <div class="coord-table" role="table" aria-label="坐标转换口径">
+            <div class="coord-tr coord-th" role="row"><span>坐标口径</span><span>纬度 LAT</span><span>经度 LON</span><span>用途</span></div>
+            <div class="coord-tr" role="row"><span><b>BD‑09</b><small>百度 / 来源字段</small></span><span>30.483448</span><span>114.284401</span><span>楼盘页原值</span></div>
+            <div class="coord-tr" role="row"><span><b>GCJ‑02</b><small>互联网地图</small></span><span>30.477587</span><span>114.277867</span><span>中间换算</span></div>
+            <div class="coord-tr coord-tr-accent" role="row"><span><b>WGS‑84</b><small>世界大地坐标系</small></span><span>30.480077</span><span>114.272462</span><span>本演示锚点</span></div>
+          </div>
+          <p class="dialog-fine">按常用转换式近似计算，经纬度保留六位小数；不同坐标系的偏移量约数百米。若原页字段并非 BD‑09，绝对定位可能变化，因此结论应结合地图与实地核验。</p>
+        </section>
+
+        <section class="dialog-section">
+          <span class="dialog-kicker">C / 两次旁证</span>
+          <div class="proof-grid">
+            <div class="proof">
+              <strong>≈ 112 m</strong>
+              <p>到 360 地图“区委党校”检索点的测地距离。转换到同一 WGS‑84 后，该点位于本项目以东约 112 m、略偏南，与“党校西侧地块”的描述吻合。</p>
+            </div>
+            <div class="proof">
+              <strong>一块绿地</strong>
+              <p>Esri World Imagery 的 z18 影像上，锚点落在白沙三路 / 白沙西路之间的未开发绿地区域；这是目视核对，不是宗地边界测量。</p>
+            </div>
+          </div>
+          <p class="dialog-fine">补充地址旁证：洪山区委党校西侧地块；360 词条标注鸟瞰位置为洪山区白沙三路与白沙西路交汇处。此处采用的 360 坐标仅作距离/方位辅助核对，并非权威测绘成果。</p>
+        </section>
+
+        <section class="dialog-section dialog-section-last">
+          <span class="dialog-kicker">D / 三维与底图</span>
+          <dl class="spec-list">
+            <div><dt>三维模型</dt><dd>基于公开户型与参考画面重建的样板间；<strong>Blender → GLB</strong>，米制单位，轴对齐北向。</dd></div>
+            <div><dt>落位方式</dt><dd>模型包围盒约 <strong>11.12 × 10.24 m</strong>（剖切版，宽×进深）。把底板几何中心对齐到 WGS‑84 锚点，原点共享，完整版与剖切版可互换。</dd></div>
+            <div><dt>底图</dt><dd>Esri World Imagery 在线瓦片，通过自定义影像源叠入 <strong>CesiumJS 1.148.1</strong>；不缓存、不重分发原始瓦片。</dd></div>
+            <div><dt>未做的事</dt><dd>没有宗地红线、没有实测高程、没有建筑朝向审批、没有产权或规划结论。模型展示的是单套样板间，不是整盘。</dd></div>
+          </dl>
+          <p class="dialog-fine">来源索引：房天下楼盘页；360 搜索 / 360 地图结果（2026‑12‑24）；Esri World Imagery；自然资源部标准地图服务不作边界依据。坐标仅用于概念演示，不得用于工程测绘、产权、规划或安全决策。</p>
+        </section>
+      </div>
+      <footer class="dialog-foot">
+        <span>GEO FIELDNOTE <i>001</i> · END OF NOTE</span>
+        <button type="button" class="btn btn-primary" id="dialog-goto-site">去地图里看 <span aria-hidden="true">→</span></button>
+      </footer>
+    </div>
+  </dialog>
+
+  <noscript>
+    <div class="noscript-note">需要启用 JavaScript 才能加载 Cesium 地理沙盘。地图数据与模型均为本地文件，仅卫星底图在线加载。</div>
+  </noscript>
+</body>
+</html>
