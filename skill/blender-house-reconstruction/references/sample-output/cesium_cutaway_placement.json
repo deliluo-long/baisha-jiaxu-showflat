@@ -1,0 +1,50 @@
+{
+  "file": "baisha_jiaxu_cutaway.glb",
+  "gltfVersion": "2.0",
+  "generator": "Khronos glTF Blender I/O v4.5.51",
+  "sceneIndex": 0,
+  "nodeCount": 1255,
+  "meshNodeCount": 1255,
+  "nodesWithNonUnitScale": 453,
+  "units": {
+    "gltfLengthUnit": "metre",
+    "scaleBasis": "assumes the model was authored and exported at metric size; not an as-built verification"
+  },
+  "worldBounds": {
+    "min": [
+      -0.01,
+      -0.185,
+      -10.23
+    ],
+    "max": [
+      11.11,
+      2.791013,
+      0.01
+    ],
+    "size": [
+      11.12,
+      2.976013,
+      10.24
+    ]
+  },
+  "placement": {
+    "centerEastMeters": 5.55,
+    "centerNorthMeters": 5.11,
+    "liftMeters": 0.25,
+    "yawDegrees": -90.0
+  },
+  "footprintMeters": {
+    "eastWest": 11.12,
+    "northSouth": 10.24,
+    "height": 2.976
+  },
+  "axisBasis": {
+    "testedRuntime": "CesiumJS 1.148.1",
+    "defaultYawMinus90": {
+      "east": "+gltf.x",
+      "north": "-gltf.z",
+      "up": "+gltf.y"
+    },
+    "note": "Re-check the axis mapping after a Cesium upgrade or a non-default forwardAxis."
+  }
+}

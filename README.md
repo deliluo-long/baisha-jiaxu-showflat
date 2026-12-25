@@ -113,9 +113,11 @@ QA 预览截图保存在 `analysis/report_*.png`；其中 `report_full.png` 是�
 - 本机 DSH 技能库：`E:\github_star_project\dsh-home\skills\blender-house-reconstruction\SKILL.md`。
 - 随仓库备份：[skill/blender-house-reconstruction/SKILL.md](skill/blender-house-reconstruction/SKILL.md)。
 - `references\pipeline-notes.md` 记录本次尺度口径、建模与材质踩坑、GLB 颜色回退、剖切导出和报告 QA。
-- `references\scripts\` 收录本次 19 个可参考脚本，`references\sample-output\` 收录 manifest 与统计样本。
+- `references\cesium-glb-geolocation.md` 记录把 GLB 按米制比例放回 WGS 84 卫星地图的完整流程：GLB 世界包围盒审计、ENU 模型矩阵、双模型切换、相机预设和浏览器验收。
+- `references\scripts\` 收录建模、导出、报告与地理落位的参考脚本和模板；其中 `inspect_glb_geo.py`、`cesium_geo_placement.js`、`qa_cesium_site.py` 可直接复用到别的住宅 GLB。
+- `references\sample-output\` 收录 manifest、模型统计与 Cesium placement 样本。
 
-技能的核心顺序是：**证据地图 → 程序化搭建 → 灯光成片 → 颜色回退导出 → 剖切衍生 → 自包含汇报**。重新套用时先改脚本里的 `ROOT` 和本项目专属的尺寸、材质名。
+技能的核心顺序是：**证据地图 → 程序化搭建 → 灯光成片 → 颜色回退导出 → 剖切衍生 → 自包含汇报**；可选再接 **CesiumJS 地理落位**，把同一套 GLB 以 1:1 米制比例放回卫星影像街区。重新套用时先改脚本里的 `ROOT`、本项目专属尺寸和材质名；地理落位另需可信的 WGS 84 锚点，没有控制点时必须标注「概念落位 / 非测绘成果」。
 
 ## 目录结构
 
